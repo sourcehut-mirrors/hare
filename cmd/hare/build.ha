@@ -149,6 +149,9 @@ fn build(name: str, cmd: *getopt::command) (void | error) = {
 	if (!ctx.freestanding && (len(ctx.libs) > 0 || ctx.platform.need_libc)) {
 		build::enable_libc(&ctx);
 	};
+	if (ctx.platform.extra_tags != "") {
+		module::merge_tags(&ctx.ctx.tags, ctx.platform.extra_tags)?;
+	};
 
 	const input = if (len(cmd.args) == 0) os::getcwd() else cmd.args[0];
 
