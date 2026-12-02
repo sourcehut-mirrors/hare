@@ -9,7 +9,7 @@ $(HARECACHE)/format_elf.ssa: $(format_elf_ha)
 	@printf 'HAREC\t%s\n' "$@"
 	@$(TDENV) $(HAREC) $(HARECFLAGS) -o $@ -t $(HARECACHE)/format_elf.td.tmp -N format::elf $(format_elf_ha)
 
-sys_ha = sys/+openbsd/+aarch64.ha sys/+openbsd/dynamic_linker.ha sys/+openbsd/errno.ha sys/+openbsd/libc.ha sys/+openbsd/signal.ha sys/+openbsd/socket.ha sys/+openbsd/syscalls.ha sys/+openbsd/types.ha sys/u64tos.ha sys/unknown_errno.ha
+sys_ha = sys/openbsd/aarch64/arch.ha sys/openbsd/dynamic_linker.ha sys/openbsd/errno.ha sys/openbsd/libc.ha sys/openbsd/signal.ha sys/openbsd/socket.ha sys/openbsd/syscalls.ha sys/openbsd/types.ha sys/u64tos.ha sys/unknown_errno.ha
 $(HARECACHE)/sys.ssa: $(sys_ha)
 	@mkdir -p -- "$(HARECACHE)"
 	@printf 'HAREC\t%s\n' "$@"

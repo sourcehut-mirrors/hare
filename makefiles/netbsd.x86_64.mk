@@ -9,16 +9,11 @@ $(HARECACHE)/format_elf.ssa: $(format_elf_ha)
 	@printf 'HAREC\t%s\n' "$@"
 	@$(TDENV) $(HAREC) $(HARECFLAGS) -o $@ -t $(HARECACHE)/format_elf.td.tmp -N format::elf $(format_elf_ha)
 
-sys_ha = sys/+netbsd/+x86_64.ha sys/+netbsd/errno.ha sys/+netbsd/signal.ha sys/+netbsd/socket.ha sys/+netbsd/syscallno.ha sys/+netbsd/syscalls.ha sys/+netbsd/sysctl.ha sys/+netbsd/types.ha sys/u64tos.ha sys/unknown_errno.ha
+sys_ha = sys/netbsd/errno.ha sys/netbsd/signal.ha sys/netbsd/socket.ha sys/netbsd/syscallno.ha sys/netbsd/syscalls.ha sys/netbsd/sysctl.ha sys/netbsd/types.ha sys/netbsd/x86_64/arch.ha sys/u64tos.ha sys/unknown_errno.ha
 $(HARECACHE)/sys.ssa: $(sys_ha)
 	@mkdir -p -- "$(HARECACHE)"
 	@printf 'HAREC\t%s\n' "$@"
 	@$(TDENV) $(HAREC) $(HARECFLAGS) -o $@ -t $(HARECACHE)/sys.td.tmp -N sys $(sys_ha)
-
-sys_s = $(HARECACHE)/sys.s sys/+netbsd/syscall+x86_64.s
-$(HARECACHE)/sys.o: $(sys_s)
-	@printf 'AS\t%s\n' "$@"
-	@$(AS) $(ASFLAGS) -o $@ $(sys_s)
 
 rt_ha = rt/abort.ha rt/abort_posix.ha rt/alloc_mmap.ha rt/ensure.ha rt/entry.ha rt/env.ha rt/exit.ha rt/globals.ha rt/heap.ha rt/initfini.ha rt/main.ha rt/malloc.ha rt/memcpy.ha rt/memfunc_ptr.ha rt/memmove.ha rt/memset.ha rt/start_sysv.ha rt/strcmp.ha rt/u64tos.ha
 $(HARECACHE)/rt.ssa: $(rt_ha) $(HARECACHE)/format_elf.td $(HARECACHE)/sys.td

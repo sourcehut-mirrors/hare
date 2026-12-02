@@ -9,13 +9,13 @@ $(HARECACHE)/format_elf.ssa: $(format_elf_ha)
 	@printf 'HAREC\t%s\n' "$@"
 	@$(TDENV) $(HAREC) $(HARECFLAGS) -o $@ -t $(HARECACHE)/format_elf.td.tmp -N format::elf $(format_elf_ha)
 
-sys_ha = sys/+freebsd/+aarch64.ha sys/+freebsd/errno.ha sys/+freebsd/signal.ha sys/+freebsd/socket.ha sys/+freebsd/syscallno.ha sys/+freebsd/syscalls.ha sys/+freebsd/types.ha sys/u64tos.ha sys/unknown_errno.ha
+sys_ha = sys/freebsd/aarch64/arch.ha sys/freebsd/errno.ha sys/freebsd/signal.ha sys/freebsd/socket.ha sys/freebsd/syscallno.ha sys/freebsd/syscalls.ha sys/freebsd/types.ha sys/u64tos.ha sys/unknown_errno.ha
 $(HARECACHE)/sys.ssa: $(sys_ha)
 	@mkdir -p -- "$(HARECACHE)"
 	@printf 'HAREC\t%s\n' "$@"
 	@$(TDENV) $(HAREC) $(HARECFLAGS) -o $@ -t $(HARECACHE)/sys.td.tmp -N sys $(sys_ha)
 
-sys_s = $(HARECACHE)/sys.s sys/+freebsd/syscall+aarch64.s
+sys_s = $(HARECACHE)/sys.s sys/freebsd/aarch64/syscall.s
 $(HARECACHE)/sys.o: $(sys_s)
 	@printf 'AS\t%s\n' "$@"
 	@$(AS) $(ASFLAGS) -o $@ $(sys_s)

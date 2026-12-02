@@ -429,6 +429,8 @@ fn faccessat1(dirfd: int, path: *const u8, mode: int) (bool | errno) = {
 	};
 };
 
+def IS_ANDROID = false;
+
 // The use of this function is discouraged, as it can create race conditions.
 // TOCTOU is preferred: attempt to simply use the resource you need and handle
 // any access errors which occur.

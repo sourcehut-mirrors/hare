@@ -9,16 +9,11 @@ $(HARECACHE)/format_elf.ssa: $(format_elf_ha)
 	@printf 'HAREC\t%s\n' "$@"
 	@$(TDENV) $(HAREC) $(HARECFLAGS) -o $@ -t $(HARECACHE)/format_elf.td.tmp -N format::elf $(format_elf_ha)
 
-sys_ha = sys/+dragonfly/+x86_64.ha sys/+dragonfly/errno.ha sys/+dragonfly/random.ha sys/+dragonfly/signal.ha sys/+dragonfly/socket.ha sys/+dragonfly/syscallno.ha sys/+dragonfly/syscalls.ha sys/+dragonfly/sysctl.ha sys/+dragonfly/types.ha sys/u64tos.ha sys/unknown_errno.ha
+sys_ha = sys/u64tos.ha sys/unknown_errno.ha
 $(HARECACHE)/sys.ssa: $(sys_ha)
 	@mkdir -p -- "$(HARECACHE)"
 	@printf 'HAREC\t%s\n' "$@"
 	@$(TDENV) $(HAREC) $(HARECFLAGS) -o $@ -t $(HARECACHE)/sys.td.tmp -N sys $(sys_ha)
-
-sys_s = $(HARECACHE)/sys.s sys/+dragonfly/syscall+x86_64.s
-$(HARECACHE)/sys.o: $(sys_s)
-	@printf 'AS\t%s\n' "$@"
-	@$(AS) $(ASFLAGS) -o $@ $(sys_s)
 
 rt_ha = rt/abort.ha rt/ensure.ha rt/entry.ha rt/env.ha rt/exit.ha rt/globals.ha rt/heap.ha rt/initfini.ha rt/main.ha rt/malloc.ha rt/memcpy.ha rt/memfunc_ptr.ha rt/memmove.ha rt/memset.ha rt/strcmp.ha rt/u64tos.ha
 $(HARECACHE)/rt.ssa: $(rt_ha) $(HARECACHE)/format_elf.td $(HARECACHE)/sys.td
