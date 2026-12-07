@@ -112,7 +112,7 @@ fn d(i: []u8) decoder = {
 	let buf: [4]u8 = [0...];
 	open_seq(dc)!;
 	let r = strreader(dc, utag::UTF8_STRING)!;
-	assert(io::read(&r, buf)! == 3);
+	assert(io::read(&r, buf)! as size == 3);
 	assert(close_seq(dc) is badformat);
 
 	// check unclosed

@@ -59,7 +59,7 @@ fn c_checkrange(chars: []u8, f: *fn (c: u8) bool) void = {
 
 	bytes::zero(buf);
 	let r = strreader(&d([0x0c, 0x04, 0xf0, 0x90, 0x8d, 0x88]), utag::UTF8_STRING)!;
-	assert(io::read(&r, buf)! == 4);
+	assert(io::read(&r, buf)! as size == 4);
 	assert(bytes::equal(buf[..4], strings::toutf8(expected)));
 
 	bytes::zero(buf);
@@ -70,7 +70,7 @@ fn c_checkrange(chars: []u8, f: *fn (c: u8) bool) void = {
 
 	bytes::zero(buf);
 	let r = strreader(&d([0x0c, 0x06, 0x55, 0x56, 0xf0, 0x90, 0x8d, 0x88]), utag::UTF8_STRING)!;
-	assert(io::read(&r, buf)! == 6);
+	assert(io::read(&r, buf)! as size == 6);
 	assert(bytes::equal(buf[..6], strings::toutf8(expected)));
 
 	let r = strreader(&d([0x0c, 0x05, 0x55, 0x56, 0xf0, 0x90, 0x8d]), utag::UTF8_STRING)!;
@@ -78,13 +78,13 @@ fn c_checkrange(chars: []u8, f: *fn (c: u8) bool) void = {
 
 	bytes::zero(buf);
 	let r = strreader(&d([0x0c, 0x06, 0x55, 0x56, 0xf0, 0x90, 0x8d, 0x88]), utag::UTF8_STRING)!;
-	assert(io::read(&r, buf[..4])! == 2);
-	assert(io::read(&r, buf[2..])! == 4);
+	assert(io::read(&r, buf[..4])! as size == 2);
+	assert(io::read(&r, buf[2..])! as size == 4);
 	assert(bytes::equal(buf[..6], strings::toutf8(expected)));
 
 	bytes::zero(buf);
 	let r = strreader(&d([0x0c, 0x05, 0x55, 0x56, 0xf0, 0x90, 0x8d]), utag::UTF8_STRING)!;
-	assert(io::read(&r, buf[..4])! == 2);
+	assert(io::read(&r, buf[..4])! as size == 2);
 	assert(unwrap_err(io::readall(&r, buf[2..]) as io::error) is invalid);
 };
 
@@ -124,7 +124,7 @@ fn c_checkrange(chars: []u8, f: *fn (c: u8) bool) void = {
 	in[1] = (len(in) - 2): u8;
 	let dec = d(in);
 	let r = strreader(&dec, utag::TELETEX_STRING)!;
-	assert(io::read(&r, buf)! == 23);
+	assert(io::read(&r, buf)! as size == 23);
 	assert(trypeek(&dec) is badformat);
 
 	let r = strreader(&d([

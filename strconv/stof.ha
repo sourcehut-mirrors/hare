@@ -583,7 +583,7 @@ export fn stof32(s: str, b: base = base::DEC) (f32 | invalid | overflow) = {
 	assert(math::isnan(stof32("NaN")!));
 	assert(math::isnan(stof32("nan")!));
 	assert(math::isnan(stof32("naN")!));
-	assert(stof32("9.19100241453305036800e+20")
+	assert(stof32("9.19100241453305036800e+20") as f32
 		== 9.19100241453305036800e+20);
 };
 
