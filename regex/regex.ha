@@ -25,7 +25,7 @@ export type inst_groupend = void;
 export type inst_repeat = struct {
 	id: size,
 	origin: size,
-	min: (void | size),
+	min: size,
 	max: (void | size),
 };
 
@@ -485,7 +485,7 @@ export fn compile(expr: str) (regex | error | nomem) = {
 
 fn parse_repetition(
 	s: str
-) (((void | size), (void | size), size) | error) = {
+) ((size, (void | size), size) | error) = {
 	const first_comma = strings::index(s, ",");
 	const first_endbrace = strings::index(s, "}");
 	if (first_endbrace is void) {
@@ -507,33 +507,25 @@ fn parse_repetition(
 		max_str = strings::cut(cut.1, "}").0;
 	};
 
-	let min: (void | size) = void;
+	let min: size = 0;
 	let max: (void | size) = void;
 
 	if (len(min_str) > 0) {
-		min = match (strconv::stoi(min_str)) {
-		case let res: int =>
-			yield if (res < 0) {
+		if (let res: int = strconv::stoi(min_str)) {
+			if (res < 0) {
 				return `Negative repetition count '{-n}'`: error;
-			} else {
-				yield res: size;
 			};
-		case => return `Repetition expression syntax error '{n}'`: error;
-		};
-	} else {
-		min = 0;
+			min = res: size;
+		} else return `Repetition expression syntax error '{n}'`: error;
 	};
 
 	if (len(max_str) > 0) {
-		max = match (strconv::stoi(max_str)) {
-		case let res: int =>
-			yield if (res < 0) {
+		if (let res: int = strconv::stoi(max_str)) {
+			if (res < 0) {
 				return `Negative repetition count '{-n}'`: error;
-			} else {
-				yield res: size;
 			};
-		case => return `Repetition expression syntax error '{n}'`: error;
-		};
+			max = res: size;
+		} else return `Repetition expression syntax error '{n}'`: error;
 	};
 
 	const rep_len = if (is_single_arg) {
@@ -677,9 +669,7 @@ fn run_thread(
 			};
 			const new_pc = threads[i].pc + 1;
 			threads[i].pc = ir.origin;
-			if (ir.min is void
-					|| threads[i].rep_counters[ir.id]
-					>= ir.min as size) {
+			if (threads[i].rep_counters[ir.id] >= ir.min) {
 				add_thread(threads, i, new_pc)?;
 			};
 		};
